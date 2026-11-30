@@ -1,6 +1,7 @@
 /// <reference types="node" />
 
 import OpenAI from "openai";
+import { zodTextFormat } from "openai/helpers/zod";
 
 const client = new OpenAI({
   apiKey: globalThis.process.env.OPENAI_API_KEY,
@@ -17,7 +18,13 @@ export default async function handler(req: any, res: any)
 
     try 
     {
-        const { prompt } = req.body;
+        const prompt=req.body.prompt;
+        console.log("Prompt");
+        console.log(prompt);
+
+        const zod_text_format=req.body.format;
+        console.log("Zod Text Format");
+        console.log(zod_text_format);
 
         if (!prompt) {
         return res.status(400).json({
@@ -25,9 +32,12 @@ export default async function handler(req: any, res: any)
         });
         }
 
-        const response = await client.responses.create({
-        model: "gpt-5-mini",
+        const response =await client.responses.parse({
+        model: "gpt-6-luna",
         input: prompt,
+        text: {
+            format: zodTextFormat(zod_text_format, "current_format"),
+        },
         });
 
         res.status(200).json({
