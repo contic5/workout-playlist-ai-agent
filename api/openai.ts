@@ -38,6 +38,9 @@ export default async function handler(req: any, res: any)
         text: {
             format: zodTextFormat(zod_text_format, "current_format"),
         },
+        text: {
+            format: zodTextFormat(zod_text_format, "current_format"),
+        },
         });
 
         res.status(200).json({
