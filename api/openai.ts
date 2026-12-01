@@ -2,6 +2,7 @@
 
 import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
+import { z } from "zod";
 
 const client = new OpenAI({
   apiKey: globalThis.process.env.OPENAI_API_KEY,
@@ -22,9 +23,13 @@ export default async function handler(req: any, res: any)
         console.log("Prompt");
         console.log(prompt);
 
-        const zod_text_format=req.body.format;
-        console.log("Zod Text Format");
-        console.log(zod_text_format);
+        const json_format=req.body.json_format;
+        console.log("Text Format");
+        console.log(json_format);
+
+        const zod_format = z.fromJSONSchema(json_format);
+        console.log("Zod Format");
+        console.log(zod_format);
 
         if (!prompt) {
         return res.status(400).json({
@@ -36,10 +41,7 @@ export default async function handler(req: any, res: any)
         model: "gpt-6-luna",
         input: prompt,
         text: {
-            format: zodTextFormat(zod_text_format, "current_format"),
-        },
-        text: {
-            format: zodTextFormat(zod_text_format, "current_format"),
+            format: zodTextFormat(zod_format,"output_format")
         },
         });
 

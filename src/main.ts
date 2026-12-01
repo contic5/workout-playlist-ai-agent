@@ -1,14 +1,9 @@
 
-
+import { z } from "zod";
 import { WorkoutSegments } from "./zod_objects";
 
 async function askOpenAI(prompt:string) 
 {
-  //Clean left text of prompt
-  prompt=prompt.split(/\r?\n/)
-  .map(line => line.trimStart())
-  .join('\n');
-
   const result = await fetch("/api/openai", {
     method: "POST",
     headers: {
@@ -16,7 +11,7 @@ async function askOpenAI(prompt:string)
     },
     body: JSON.stringify({
       prompt:prompt,
-      format:WorkoutSegments
+      json_format:z.toJSONSchema(WorkoutSegments.strict())
     }),
   });
 
@@ -31,6 +26,11 @@ export function handle_submit()
   exercise_description=exercise_description_element.innerHTML;
   let prompt=`Divide this exercise into parts. 
   ${exercise_description}`;
+
+  //Clean left text of prompt
+  prompt=prompt.split(/\r?\n/)
+  .map(line => line.trimStart())
+  .join('\n');
 
   console.log(prompt);
   askOpenAI(prompt);
