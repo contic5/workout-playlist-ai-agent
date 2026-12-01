@@ -2,6 +2,18 @@
 import { z } from "zod";
 import { WorkoutSegments } from "./zod_objects";
 
+function handle_response(response:any)
+{
+  let results_list=document.getElementById("results_list") as HTMLElement;
+  results_list.innerHTML="";
+  for(let segment of response.segments)
+  {
+    let li=document.createElement("li");
+    results_list.appendChild(li);
+    li.innerHTML=segment;
+    li.classList.add("list-group-item");
+  }
+}
 async function askOpenAI(prompt:string) 
 {
   const result = await fetch("/api/openai", {
@@ -17,8 +29,9 @@ async function askOpenAI(prompt:string)
 
   const data = await result.json();
   const response=data.response;
-  console.log(response);
-  alert(response);
+  const json_response=JSON.parse(response);
+  console.log(json_response);
+  handle_response(json_response);
 }
 export function handle_submit()
 {
