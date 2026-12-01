@@ -4,12 +4,25 @@ import { WorkoutSegments } from "./zod_objects";
 
 function handle_response(response:any)
 {
-  let results_list=document.getElementById("results_list") as HTMLElement;
-  results_list.innerHTML="";
-  for(let segment of response.segments)
+  let results=document.getElementById("results") as HTMLElement;
+  results.innerHTML="";
+
+  let workout_h1=document.createElement("h1");
+  results.appendChild(workout_h1);
+  workout_h1.innerHTML=response["name"];
+
+  let difficulty_h2=document.createElement("h1");
+  results.appendChild(difficulty_h2);
+  difficulty_h2.innerHTML=`Difficulty: ${response["difficulty"]}/10`;
+
+  let results_ul=document.createElement("ul");
+  results.appendChild(results_ul);
+  results_ul.classList.add("list-group");
+  results_ul.innerHTML="";
+  for(let segment of response["segments"])
   {
     let li=document.createElement("li");
-    results_list.appendChild(li);
+    results_ul.appendChild(li);
     li.innerHTML=segment;
     li.classList.add("list-group-item");
   }
