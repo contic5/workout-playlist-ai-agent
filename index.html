@@ -11,19 +11,22 @@
   <body>
   <main>
   <h1>Workout Playlist AI Agent</h1>
-  <h2>Exercise Decription</h2>
+  <h2>Workout Decription</h2>
+  <p>This website takes a workout and divides the workout into different segments. It calculates how difficult the workout is, how difficult each segment is and how fast you should move for each segment.</p>
   <div>
-  <textarea id="exercise_description" class="form-control" rows="8">
+  <textarea id="workout_description" class="form-control" rows="8">
   
   </textarea>
   </div>
   <button id="submit_button" class="btn">Submit</button>
-  <h2>Results</h2>
-  <div id="results" class="rounded bg-primary">
-  <ul id="results_list" class="list-group">
-  
-  </ul>
+  <h2>Workout Results</h2>
+  <div id="workout_results" class="rounded bg-primary">
   </div>
+
+  <h2>Workout Music Results</h2>
+  <div id="music_results" class="rounded bg-primary">
+  </div>
+
   </main>
   </body>
   <script type="module" src="/src/main.ts"></script>

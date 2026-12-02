@@ -1,7 +1,7 @@
 Workout Playlist Agent
 Give AI workout string
-AI calculates workout segments
-AI takes workout segments
-AI returns difficulty and speed
-AI takes difficulty, speed and segment durations
+AI calculates workout name, overall workout difficulty and workout segments.
+Workout segments include segment name, segment difficulty and segment movement speed
+
+AI takes workout segment information.
 AI returns music recommendations.
