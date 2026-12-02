@@ -22,3 +22,7 @@ body
     margin-bottom: 10px;
     padding:10px;
 }
+datalist,input,textarea
+{
+    margin-bottom: 10px;
+}

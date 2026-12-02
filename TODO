@@ -1,7 +1,4 @@
-Workout Playlist Agent
-Give AI workout string
-AI calculates workout name, overall workout difficulty and workout segments.
-Workout segments include segment name, segment difficulty and segment movement speed
+Add comments.
 
-AI takes workout segment information.
-AI returns music recommendations.
+Add the ability to set target music genre.
+Add a datalist of common music genres.

@@ -11,13 +11,22 @@
   <body>
   <main>
   <h1>Workout Playlist AI Agent</h1>
-  <h2>Workout Decription</h2>
+  <h2>About</h2>
   <p>This website takes a workout and divides the workout into different segments. It calculates how difficult the workout is, how difficult each segment is and how fast you should move for each segment.</p>
+  <h2>Setup</h2>
+
   <div>
+  <label for="workout_description" class="form-label">Workout Description</label>
   <textarea id="workout_description" class="form-control" rows="8">
-  
   </textarea>
   </div>
+
+  <div>
+  <label for="music_genre" class="form-label">Music Genre</label>
+  <input id="music_genre" list="music_genres" class="form-control" style="max-width: 300px;">
+  <datalist id="music_genres"></datalist>
+  </div>
+
   <button id="submit_button" class="btn">Submit</button>
   <h2>Workout Results</h2>
   <div id="workout_results" class="rounded bg-primary">
@@ -30,6 +39,7 @@
   </main>
   </body>
   <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/music_genres.ts"></script>
   <script type="module">
   import {handle_submit} from "/src/main.ts";
   document.getElementById("submit_button").onclick=handle_submit;

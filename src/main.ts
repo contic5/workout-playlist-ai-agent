@@ -51,7 +51,7 @@ function display_music_response(json_music_response:any)
 
     let h3=document.createElement("h3");
     li.appendChild(h3);
-    h3.innerHTML=`${song["song_name"]} ${song["artist"]}`;
+    h3.innerHTML=`${song["song_name"]} | ${song["artist"]}`;
 
     let p=document.createElement("p");
     li.appendChild(p);
@@ -60,7 +60,9 @@ function display_music_response(json_music_response:any)
 }
 function construct_music_prompt(json_workout_response:any)
 {
-  let music_prompt="List some pop workout songs for this workout\n";
+  let music_genre_element=document.getElementById("music_genre") as HTMLInputElement;
+  let music_genre=music_genre_element.value;
+  let music_prompt=`Select some ${music_genre} workout songs for this workout\n`;
   music_prompt+=`${json_workout_response["name"]}\n`;
   for(let segment of json_workout_response["segments"])
   {
