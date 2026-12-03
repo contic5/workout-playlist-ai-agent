@@ -20,5 +20,6 @@ export const Song=z.object({
 });
 
 export const WorkoutMusic=z.object({
+  playlist_title: z.string().describe("A playlist title describing the chosen songs"),
   songs:z.array(Song),
 });
